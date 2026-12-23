@@ -1,7 +1,12 @@
+import time
 from fastapi import FastAPI, HTTPException
 from src.schemas import QueryRequest, QueryResponse
 
 app = FastAPI(title="AI Skills Lab")
+
+RATE_LIMIT = 3
+WINDOW_SECONDS = 60
+user_requests: dict[str, list[float]] = {}
 
 @app.get("/health")
 def health_check():
@@ -11,4 +16,12 @@ def health_check():
 def ask_question(req: QueryRequest):
     if not req.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
+
+    now = time.time()
+    recent = [t for t in user_requests.get(req.user_id, []) if now - t < WINDOW_SECONDS]
+    if len(recent) >= RATE_LIMIT:
+        raise HTTPException(status_code=429, detail="Rate limit exceeded. Try again in a minute.")
+    recent.append(now)
+    user_requests[req.user_id] = recent
+
     return QueryResponse(answer=f"Echo: {req.question}", confidence=0.95)
