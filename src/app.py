@@ -1,6 +1,7 @@
 import time
 from fastapi import FastAPI, HTTPException
 from src.schemas import QueryRequest, QueryResponse
+from src.llm_client import ask_gemini
 
 app = FastAPI(title="AI Skills Lab")
 
@@ -24,4 +25,7 @@ def ask_question(req: QueryRequest):
     recent.append(now)
     user_requests[req.user_id] = recent
 
-    return QueryResponse(answer=f"Echo: {req.question}", confidence=0.95)
+    try:
+        return ask_gemini(req.question)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"AI service error: {e}")

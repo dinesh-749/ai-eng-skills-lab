@@ -9,15 +9,16 @@ class QueryResponse(BaseModel):
     answer: str
     confidence: float
 
-    
-raw_json = '{"user_id": "u101", "question": "What is my deductible?"}'
-req = QueryRequest.model_validate_json(raw_json)
+if __name__ == "__main__":
 
-print("Object:", req)
-print("Dict:", req.model_dump())
+    raw_json = '{"user_id": "u101", "question": "What is my deductible?"}'
+    req = QueryRequest.model_validate_json(raw_json)
 
-bad_json = '{"user_id": "u101", "question": "Hi", "top_k": "five"}'
-try:
-    QueryRequest.model_validate_json(bad_json)
-except ValidationError as e:
-    print("Blocked bad input:", e.errors()[0]["msg"])
+    print("Object:", req)
+    print("Dict:", req.model_dump())
+
+    bad_json = '{"user_id": "u101", "question": "Hi", "top_k": "five"}'
+    try:
+        QueryRequest.model_validate_json(bad_json)
+    except ValidationError as e:
+        print("Blocked bad input:", e.errors()[0]["msg"])
