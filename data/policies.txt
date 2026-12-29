@@ -1,0 +1,4 @@
+Refund Policy: Customers can request a full refund within 14 days of purchase if they have used fewer than 100 API calls.
+Support Hours: Live technical support is available Monday to Friday from 9:00 AM to 6:00 PM IST.
+Plan Limits: Free accounts include 500 API calls per month with a rate limit of 3 requests per minute.
+Account Security: To reset a locked account, email security@skills-lab.internal from your registered work email.
