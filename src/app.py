@@ -2,6 +2,7 @@ import time
 from fastapi import FastAPI, HTTPException
 from src.schemas import QueryRequest, QueryResponse
 from src.llm_client import ask_gemini
+from src.rag import search_policies
 
 app = FastAPI(title="AI Skills Lab")
 
@@ -26,6 +27,7 @@ def ask_question(req: QueryRequest):
     user_requests[req.user_id] = recent
 
     try:
-        return ask_gemini(req.question)
+        matches = search_policies(req.question, top_k=req.top_k)
+        return ask_gemini(req.question, context=matches)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"AI service error: {e}")
